@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Rapido Diwali 🪔 | No Traffic, Only Celebration</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0400;
+      overflow-x: hidden;
+    }
+
+    /* @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap'); */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+    /* main container */
+    .diwali-landing {
+      position: relative;
+      min-height: 100vh;
+      /* background: radial-gradient(ellipse at 30% 20%, #2a1200, #050200); */
+      background: radial-gradient(
+  circle at var(--x, 50%) var(--y, 50%),
+  rgba(255, 80, 0, 0.25),
+  transparent 40%
+),
+radial-gradient(ellipse at 30% 20%, #2a1200, #050200);
+      overflow-x: hidden;
+    }
+
+    /* floating particles canvas */
+    #interactiveCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* content */
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* header */
+    .header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 16px;
+      border-bottom: 2px solid rgba(255, 200, 100, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFD93D, #FFA538);
+      padding: 6px 20px 6px 18px;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .brand:hover { transform: scale(1.02); }
+
+    .brand-icon { font-size: 28px; }
+    .brand-name { font-size: 26px; font-weight: 900; color: #1f0c00; letter-spacing: -0.5px; }
+
+    .festive-badge {
+      background: #D94A00;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFE4B5;
+      letter-spacing: 1px;
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2);
+    }
+
+    /* floating diyas animation */
+    .floating-diyas {
+      text-align: center;
+      font-size: 32px;
+      letter-spacing: 12px;
+      padding: 14px 0 6px;
+      animation: floatDiyas 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px #ff8c42);
+    }
+
+    @keyframes floatDiyas {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* tagline + headline — cleaner typography */
+    .diwali-tag {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFD93D;
+      letter-spacing: 5px;
+      margin-top: 6px;
+      text-shadow: 0 0 6px #ff9900;
+    }
+
+    .main-headline {
+      font-size: 36px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+      margin: 12px 0 6px;
+      color: #FFD93D;
+      text-shadow: 0 0 10px rgba(255, 217, 61, 0.4);
+      letter-spacing: -0.3px;
+    }
+    .main-headline .highlight {
+      background: linear-gradient(120deg, #FFE484, #FFC107);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .sub-line {
+      text-align: center;
+      font-size: 14px;
+      color: #FFE0B5;
+      margin-bottom: 24px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* interactive story card — condensed text */
+    .interactive-story {
+      background: rgba(25, 14, 2, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 200, 100, 0.4);
+      padding: 20px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .story-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 100, 0, 0.2);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .story-emoji { font-size: 20px; }
+    .story-header span:last-child { font-weight: 600; font-size: 13px; color: #FFCF8A; letter-spacing: 0.5px; }
+
+    .story-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .story-event {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: transform 0.2s;
+      cursor: pointer;
+      padding: 5px 6px;
+      border-radius: 20px;
+    }
+    .story-event:hover { background: rgba(255, 200, 100, 0.1); transform: translateX(5px); }
+
+    .event-icon { font-size: 28px; min-width: 42px; text-align: center; }
+    .event-text { font-size: 14px; line-height: 1.4; color: #FFF2E0; font-weight: 500; }
+    .event-text strong { color: #FFD93D; font-weight: 700; }
+
+    /* interactive ride selector */
+    .ride-selector {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .ride-option {
+      flex: 1;
+      background: linear-gradient(145deg, #241505, #160c02);
+      border: 1.5px solid #FF8C2E;
+      border-radius: 24px;
+      padding: 12px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+    }
+    .ride-option.active {
+      background: #FF6B00;
+      border-color: #FFD93D;
+      transform: translateY(-4px);
+      box-shadow: 0 14px 22px -10px #FF6B00;
+    }
+    .ride-emoji { font-size: 34px; display: block; margin-bottom: 4px; }
+    .ride-name { font-weight: 800; font-size: 12px; color: #FFE0B0; letter-spacing: 0.5px; }
+    .ride-option.active .ride-name { color: #221000; }
+
+    /* offer card */
+    .offer-card {
+      background: linear-gradient(115deg, #FF5E00, #FF9130);
+      border-radius: 36px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .offer-card:hover { transform: scale(1.01); box-shadow: 0 18px 28px -10px black; }
+    .offer-label {
+      background: #FFE484;
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 50px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #A23B00;
+      margin-bottom: 10px;
+    }
+    .discount-number {
+      font-size: 58px;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      letter-spacing: -2px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .offer-title { font-size: 16px; font-weight: 800; margin: 6px 0 4px; color: #FFF2E0; }
+    .offer-code {
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(0,0,0,0.2);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 30px;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    /* cta buttons */
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 8px 0 16px;
+    }
+    .btn-glow {
+      background: #FFD93D;
+      border: none;
+      padding: 16px 14px;
+      font-weight: 800;
+      font-size: 17px;
+      border-radius: 56px;
+      color: #1f0c00;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .btn-glow:active { transform: scale(0.98); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #FFA451;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 56px;
+      color: #FFD89A;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { background: #FF6B00; border-color: #FFD93D; color: white; }
+
+    .custom-icon {
+  width: 50px;   /* adjust this */
+  height: auto;
+  display: block;
+  margin: 10px auto;
+}
+ .custom-icon1 {
+  width: 65px;   /* adjust this */
+  height: auto;
+  display: block;
+  margin: 10px auto;
+}
+.custom-icon2 {
+  width: 40px;   /* adjust this */
+  height: auto;
+  display: block;
+  margin: 10px auto;
+}
+.custom-icon4 {
+  width: 50px;   /* adjust this */
+  height: auto;
+  display: block;
+  margin: 10px auto;
+}
+
+    /* toast */
+    .interactive-toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #FFECB3;
+      color: #2F1A00;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 13px;
+      z-index: 1000;
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      font-family: monospace;
+    }
+    .interactive-toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .main-headline { font-size: 28px; }
+      .discount-number { font-size: 48px; }
+      .ride-emoji { font-size: 28px; }
+      .interactive-toast { white-space: normal; max-width: 85%; text-align: center; }
+      .floating-diyas { font-size: 28px; letter-spacing: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="diwali-landing">
+  <canvas id="interactiveCanvas"></canvas>
+  <div class="content-layer">
+
+    <!-- header -->
+    <div class="header-wrap">
+      <div class="brand" id="brandClick">
+        <span class="brand-icon"></span>
+        <span class="brand-name">rapido</span>
+      </div>
+      <div class="festive-badge"> DIWALI EXPRESS </div>
+    </div>
+
+    <div class="floating-diyas">🪔 ✦ 🪔 ✦ 🪔 ✦ 🪔 </div>
+   
+    <div class="diwali-tag">✦ THIS DEEPAWALI ✦</div>
+    <div class="main-headline">
+      Your only worry should be <span class="highlight">which outfit to wear.</span>
+    </div>
+    <div class="sub-line">🚦 Traffic? Parking? Leave that to us.</div>
+
+    <!-- interactive story card (condensed) -->
+    <div class="interactive-story" id="storyCard">
+      <div class="story-header">
+        <div class="event-icon">
+           <img src="drama.png" alt="icon" class="custom-icon4" />
+           </div>
+        <span>Tap any scene → instant spark</span>
+      </div>
+      <div class="story-timeline">
+        <!-- <div class="story-event" data-event="meme">
+          <div class="event-icon">💬😈</div>
+          <div class="event-text">Me: "I'll be early." <br> Traffic: *laughs*<br> <strong>Rapido: "Hold my diya."</strong></div>
+        </div> -->
+        <div class="story-event" data-event="stress">
+          <!-- <div class="event-icon">🏃‍♂️🍬</div> -->
+           <div class="event-icon">
+           <img src="prasad.png" alt="icon" class="custom-icon" />
+           </div>
+          <div class="event-text">Mithai runs, relatives, pandals — <strong>all at once.</strong> Running late in your new kurta.</div>
+        </div>
+        <div class="story-event" data-event="solution">
+          <div class="event-icon">
+           <img src="bike.png" alt="icon" class="custom-icon1" />
+           </div>
+          <div class="event-text">Open Rapido → tap ride → <strong>arrives in minutes.</strong> No parking horror.</div>
+        </div>
+        <div class="story-event" data-event="glow">
+          <div class="event-icon">
+           <img src="ontime.png" alt="icon" class="custom-icon2" />
+           </div>
+          <div class="event-text"><strong>Sab rush me.</strong> Tum already pahunch gaye</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ride selector (3 options) -->
+    <div class="ride-selector" id="rideSelector">
+      <div class="ride-option" data-ride="Bike">
+        <div class="event-icon">
+           <img src="bike.png" alt="icon" class="custom-icon1" />
+           </div>
+        <div class="ride-name">BIKE</div>
+      </div>
+      <div class="ride-option" data-ride="Auto">
+        <div class="event-icon">
+           <img src="auto.png" alt="icon" class="custom-icon1" />
+           </div>
+        <div class="ride-name">AUTO</div>
+      </div>
+      <div class="ride-option" data-ride="Cab">
+        <div class="event-icon">
+           <img src="car.png" alt="icon" class="custom-icon1" />
+           </div>
+        <div class="ride-name">CAB</div>
+      </div>
+    </div>
+
+    <!-- interactive offer card -->
+    <div class="offer-card" id="offerCard">
+      <!-- <div class="offer-label">🪔 FIRST RIDE MAGIC 🪔</div> -->
+      <div class="discount-number" id="discountPercent">50%</div>
+      <div class="offer-title">OFF on your first ride</div>
+      <div class="offer-code"> Use code: DIYA50 </div>
+      
+    </div>
+
+    <!-- double cta -->
+    <div class="cta-buttons">
+      <button class="btn-glow" id="bookBtn"> Book Now — Ride this Diwali </button>
+      <button class="btn-outline" id="downloadBtn"> Download the Rapido App</button>
+      <p style="text-align:center; font-size: 20px; margin-top: 10px; color:#ffbc6e;">⚡ 250+ cities | Bike • Auto • Cab</p>
+    </div>
+  </div>
+  <div id="toastMsg" class="interactive-toast"></div>
+</div>
+
+<script>
+  (function(){
+    // ---------- INTERACTIVE CANVAS: FLOATING PARTICLES & FIREWORKS ----------
+    const canvas = document.getElementById('interactiveCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let width, height;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#FFD93D', '#FFA047', '#FF5E00', '#FFD966', '#FFB347', '#FF884D'];
+
+    function createSparkleBurst(x, y, count = 22) {
+      for(let i=0; i<count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 0.9 + Math.random() * 0.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 2 + Math.random() * 4,
+          gravity: 0.08,
+          fade: 0.018
+        });
+      }
+    }
+
+    function randomFirework() {
+      const x = 50 + Math.random() * (width - 100);
+      const y = height * (0.2 + Math.random() * 0.6);
+      createSparkleBurst(x, y, 28);
+    }
+
+    function saluteFireworks(count = 5) {
+      for(let i=0; i<count; i++) {
+        setTimeout(() => {
+          const x = width * (0.2 + Math.random() * 0.6);
+          const y = height * (0.25 + Math.random() * 0.55);
+          createSparkleBurst(x, y, 35);
+        }, i * 140);
+      }
+    }
+
+    function animateParticles() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      particles = particles.filter(p => p.life > 0.02);
+      for (let p of particles) {
+        ctx.globalAlpha = p.life * 0.9;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.life -= p.fade;
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    //  CURSOR FOLLOW SPARK EFFECT
+let lastMoveTime = 0;
+
+window.addEventListener("mousemove", (e) => {
+  const now = Date.now();
+
+  // throttle for performance (important)
+  if (now - lastMoveTime < 40) return;
+  lastMoveTime = now;
+
+  // create small spark burst at cursor
+  createSparkleBurst(e.clientX, e.clientY, 6);
+});
+
+    // // auto random sparks
+    // setInterval(() => {
+    //   if(Math.random() > 0.7) randomFirework();
+    // }, 2000);
+
+    // initial burst
+    // setTimeout(() => saluteFireworks(3), 400);
+
+    // ---------- UI & INTERACTIONS ----------
+    const toastEl = document.getElementById('toastMsg');
+    let toastTimeout = null;
+    function showToast(msg, duration=2500) {
+      if(toastTimeout) clearTimeout(toastTimeout);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      toastTimeout = setTimeout(() => toastEl.classList.remove('show'), duration);
+    }
+
+    // ride selector active
+    const rideOptions = document.querySelectorAll('.ride-option');
+    let currentRide = 'Bike';
+    function setActiveRide(ride) {
+      rideOptions.forEach(opt => {
+        const val = opt.getAttribute('data-ride');
+        if(val === ride) opt.classList.add('active');
+        else opt.classList.remove('active');
+      });
+      currentRide = ride;
+    }
+    rideOptions.forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        const rideVal = opt.getAttribute('data-ride');
+        setActiveRide(rideVal);
+        showToast(`✨ ${rideVal} selected! Ride stress-free ✨`, 1500);
+        randomFirework();
+        if(navigator.vibrate) navigator.vibrate(40);
+      });
+    });
+    setActiveRide('Bike');
+
+    // interactive story events (click each for spark)
+    const storyEvents = document.querySelectorAll('.story-event');
+    storyEvents.forEach(event => {
+      event.addEventListener('click', (e) => {
+        e.stopPropagation();
+        randomFirework();
+        const shortText = event.querySelector('.event-text')?.innerText.slice(0, 45);
+        showToast(`✨ "${shortText}..." ✨`, 1600);
+        if(navigator.vibrate) navigator.vibrate(30);
+        event.style.transform = 'scale(0.98)';
+        setTimeout(() => { event.style.transform = ''; }, 150);
+      });
+    });
+
+    // story card main click
+    const storyCard = document.getElementById('storyCard');
+    storyCard.addEventListener('click', (e) => {
+      if(e.target.closest('.story-event')) return;
+      saluteFireworks(2);
+      showToast(`🪔 No traffic — only celebration! 🎆`, 1400);
+    });
+
+    // offer card interactive
+    const offerCard = document.getElementById('offerCard');
+    const discountSpan = document.getElementById('discountPercent');
+    let discountAnimated = false;
+    offerCard.addEventListener('click', () => {
+      saluteFireworks(3);
+      showToast(`🔥 50% OFF on first ride! Code: DIYA50 🔥`, 1800);
+      let val = 0;
+      const target = 50;
+      const step = () => {
+        if(val <= target) {
+          discountSpan.innerText = val + '%';
+          val++;
+          setTimeout(step, 12);
+        } else {
+          discountSpan.innerText = '50%';
+        }
+      };
+      if(!discountAnimated) { discountAnimated=true; step(); setTimeout(()=> discountAnimated=false, 700);}
+      else { discountSpan.style.transform = 'scale(1.1)'; setTimeout(()=> discountSpan.style.transform = '', 200);}
+      if(navigator.vibrate) navigator.vibrate(50);
+    });
+
+    // brand click effect
+    const brandDiv = document.getElementById('brandClick');
+    brandDiv.addEventListener('click', () => {
+      saluteFireworks(3);
+      showToast(`🛵 Rapido — India's fastest ride! Happy Diwali 🪔`, 1700);
+    });
+
+    // BOOK NOW action
+    const bookBtn = document.getElementById('bookBtn');
+    function handleBookNow() {
+      showToast(`🪔 Booking ${currentRide} ride with 50% OFF — Happy Diwali! 🎇`, 2600);
+      saluteFireworks(8);
+      if(navigator.vibrate) navigator.vibrate(100);
+      setTimeout(() => {
+        showToast(`🚀 Your Rapido ride is confirmed! No traffic worries.`, 2200);
+        saluteFireworks(3);
+      }, 800);
+    }
+    bookBtn.addEventListener('click', handleBookNow);
+
+    // download button
+    const downloadBtn = document.getElementById('downloadBtn');
+    function handleDownload() {
+      showToast(`📱 Get Rapido now from App Store / Play Store! 🪔`, 2300);
+      saluteFireworks(4);
+      if(navigator.vibrate) navigator.vibrate(60);
+      setTimeout(() => {
+        showToast(`✨ Download Rapido & ride tension-free ✨`, 1600);
+      }, 1000);
+    }
+    downloadBtn.addEventListener('click', handleDownload);
+
+
+    const container = document.querySelector('.diwali-landing');
+
+container.addEventListener('mousemove', (e) => {
+  const rect = container.getBoundingClientRect();
+
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+  container.style.setProperty('--x', x + '%');
+  container.style.setProperty('--y', y + '%');
+});
+    // floating diyas click effect
+    const diyasDiv = document.querySelector('.floating-diyas');
+    if(diyasDiv) {
+      diyasDiv.addEventListener('click', () => {
+        randomFirework();
+        showToast(`🪔 Light the diyas, book a ride! 🛵`, 1200);
+      });
+    }
+
+    // hover sparkles
+    const allClickables = document.querySelectorAll('.ride-option, .btn-glow, .btn-outline, .story-event');
+    allClickables.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if(Math.random() > 0.85) randomFirework();
+      });
+    });
+
+    // welcome toast
+    // setTimeout(() => {
+    //   showToast(`🪔 Shubh Deepavali! Ride with Rapido, arrive like a star 🎇`, 3000);
+    //   saluteFireworks(4);
+    // }, 900);
+
+    // discount blink on load
+    setTimeout(() => {
+      discountSpan.style.transform = 'scale(1.1)';
+      setTimeout(()=> discountSpan.style.transform = '', 300);
+    }, 1200);
+  })();
+</script>
+</body>
+</html>
